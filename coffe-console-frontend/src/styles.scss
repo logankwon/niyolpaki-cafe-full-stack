@@ -1,0 +1,36 @@
+@use '@angular/material' as mat;
+@use './styles/portal';
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: (
+      plain-family: 'Poppins, sans-serif',
+      brand-family: 'Poppins, sans-serif',
+      bold-weight: 600,
+      medium-weight: 500,
+      regular-weight: 400,
+    ),
+    density: 0,
+  ));
+}
+
+:root {
+  --mat-sys-primary: #1555a1;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #d6e6fb;
+  --mat-sys-on-primary-container: #0f4a8a;
+  --mat-sys-secondary: #6d9bcc;
+  --mat-sys-on-secondary: #17324d;
+  --mat-sys-surface: #ffffff;
+  --mat-sys-background: #f7fafd;
+  --mat-sys-on-surface: #17324d;
+  --mat-sys-on-background: #17324d;
+  --mat-sys-outline: #d8e5f2;
+  --mat-sys-outline-variant: #d8e5f2;
+}
