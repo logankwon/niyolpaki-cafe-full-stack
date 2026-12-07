@@ -77,6 +77,16 @@ export const routes: Routes = [
         },
       },
       {
+        path: 'personal',
+        canActivate: [moduleGuard],
+        loadComponent: () => import('./pages/staff/staff.component').then((m) => m.StaffComponent),
+        data: {
+          title: 'Personal',
+          module: 'PERSONAL',
+          urls: [{ title: 'Portal', url: '/starter' }, { title: 'Personal' }],
+        },
+      },
+      {
         path: 'finanzas',
         canActivate: [moduleGuard],
         loadComponent: () => import('./pages/finance/finance.component').then((m) => m.FinanceComponent),

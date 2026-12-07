@@ -26,6 +26,14 @@ export interface SupplyPurchase {
   pieceCost: number;
 }
 
+export interface StaffMember {
+  id: number;
+  username: string;
+  fullName: string;
+  role: 'ADMIN' | 'GERENTE' | 'CAJERO' | 'BARISTA';
+  active: boolean;
+}
+
 export interface PreparationMaterial {
   id: number;
   code: string;

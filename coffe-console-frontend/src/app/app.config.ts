@@ -19,6 +19,7 @@ import {
   tablerPlus,
   tablerReceipt,
   tablerSearch,
+  tablerUsers,
 } from '@ng-icons/tabler-icons';
 import { routes } from './app.routes';
 import { authInterceptor } from './interceptors/auth.interceptor';
@@ -46,6 +47,7 @@ export const appConfig: ApplicationConfig = {
       tablerPlus,
       tablerReceipt,
       tablerSearch,
+      tablerUsers,
     }),
   ],
 };

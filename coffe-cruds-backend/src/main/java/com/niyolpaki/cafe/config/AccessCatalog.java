@@ -19,7 +19,8 @@ public class AccessCatalog {
         RECETAS,
         PEDIDOS,
         FINANZAS,
-        INSUMOS
+        INSUMOS,
+        PERSONAL
     }
 
     private static final Set<StaffRole> ALL = EnumSet.allOf(StaffRole.class);
@@ -60,14 +61,14 @@ public class AccessCatalog {
     private Set<StaffRole> readers(Module module) {
         return switch (module) {
             case RECETAS -> BAR;
-            case FINANZAS -> MANAGERS;
+            case FINANZAS, PERSONAL -> MANAGERS;
             case INVENTARIO, CARTA, PEDIDOS, INSUMOS -> ALL;
         };
     }
 
     private Set<StaffRole> writers(Module module) {
         return switch (module) {
-            case INVENTARIO, CARTA, INSUMOS -> MANAGERS;
+            case INVENTARIO, CARTA, INSUMOS, PERSONAL -> MANAGERS;
             case RECETAS -> BAR;
             case PEDIDOS -> REGISTER;
             case FINANZAS -> MANAGERS;

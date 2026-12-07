@@ -11,12 +11,25 @@ import {
   PreparationMaterial,
   Recipe,
   SalesOrder,
+  StaffMember,
   SupplyPurchase,
 } from '../models/ops.models';
 
 @Injectable({ providedIn: 'root' })
 export class OperationsEngineService {
   constructor(private http: HttpClient) {}
+
+  staff(): Observable<StaffMember[]> {
+    return this.envelope<StaffMember[]>('/staff');
+  }
+
+  saveStaff(body: unknown): Observable<StaffMember> {
+    return this.save<StaffMember>('/staff', body);
+  }
+
+  deactivateStaff(id: number): Observable<void> {
+    return this.remove(`/staff/${id}`);
+  }
 
   purchases(): Observable<SupplyPurchase[]> {
     return this.envelope<SupplyPurchase[]>('/supplies/purchases');

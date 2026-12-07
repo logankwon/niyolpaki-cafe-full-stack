@@ -10,6 +10,7 @@ data/
 .env
 .env.*
 !env.example
+ASSETS/
 DOCS/
 IMAGES/
 scripts/

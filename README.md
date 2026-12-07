@@ -25,6 +25,7 @@ NiyolpakiCafeTools/
 | Recetas | `/recetas` | ADMIN, GERENTE, BARISTA |
 | Pedidos y ventas | `/pedidos` | Todos generan orden. CAJERO, GERENTE y ADMIN cancelan |
 | Indicadores | `/finanzas` | ADMIN, GERENTE |
+| Personal | `/personal` | ADMIN y GERENTE dan de alta y de baja |
 
 Las rutas de negocio exigen sesión. El catálogo público solo abre `GET /coffeecore/public/**`. El menú y el guard leen los módulos de `GET /coffeecore/auth/me`; el portal no vuelve a listar roles.
 
