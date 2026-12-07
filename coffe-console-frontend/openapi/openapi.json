@@ -13,6 +13,130 @@
     "bearerAuth" : [ ]
   } ],
   "paths" : {
+    "/coffeecore/supplies/purchases/{id}" : {
+      "put" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "updatePurchase",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SupplyPurchaseRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopeSupplyPurchaseView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "deletePurchase",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopeVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coffeecore/supplies/materials/{id}" : {
+      "put" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "updateMaterial",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PreparationMaterialRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopePreparationMaterialView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "deleteMaterial",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "schema" : {
+            "type" : "integer",
+            "format" : "int64"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopeVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/coffeecore/menu/{id}" : {
       "put" : {
         "tags" : [ "menu-controller" ],
@@ -80,6 +204,94 @@
               "*/*" : {
                 "schema" : {
                   "$ref" : "#/components/schemas/ApiEnvelopeInventoryItemView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coffeecore/supplies/purchases" : {
+      "get" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "purchases",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopeListSupplyPurchaseView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "createPurchase",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/SupplyPurchaseRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopeSupplyPurchaseView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coffeecore/supplies/materials" : {
+      "get" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "materials",
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopeListPreparationMaterialView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "supply-controller" ],
+        "operationId" : "createMaterial",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/PreparationMaterialRequest"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "*/*" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/ApiEnvelopePreparationMaterialView"
                 }
               }
             }
@@ -569,6 +781,206 @@
   },
   "components" : {
     "schemas" : {
+      "SupplyPurchaseRequest" : {
+        "type" : "object",
+        "properties" : {
+          "packQuantity" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "description" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "category" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "unitCost" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "amount" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "purchasedOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "storeName" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "discountNote" : {
+            "type" : "string"
+          },
+          "finalCost" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "realPrice" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "pieces" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "pieceCost" : {
+            "type" : "number",
+            "minimum" : 0.0
+          }
+        },
+        "required" : [ "amount", "finalCost", "packQuantity", "pieceCost", "pieces", "purchasedOn", "realPrice", "unitCost" ]
+      },
+      "ApiEnvelopeSupplyPurchaseView" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/SupplyPurchaseView"
+          }
+        }
+      },
+      "SupplyPurchaseView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "packQuantity" : {
+            "type" : "number"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "unitCost" : {
+            "type" : "number"
+          },
+          "amount" : {
+            "type" : "number"
+          },
+          "purchasedOn" : {
+            "type" : "string",
+            "format" : "date"
+          },
+          "storeName" : {
+            "type" : "string"
+          },
+          "discountNote" : {
+            "type" : "string"
+          },
+          "finalCost" : {
+            "type" : "number"
+          },
+          "realPrice" : {
+            "type" : "number"
+          },
+          "pieces" : {
+            "type" : "number"
+          },
+          "pieceCost" : {
+            "type" : "number"
+          }
+        }
+      },
+      "PreparationMaterialRequest" : {
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "name" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "category" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "purchaseUnit" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "purchaseAmount" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "purchasePrice" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "usageCost" : {
+            "type" : "number",
+            "minimum" : 0.0
+          },
+          "usageUnit" : {
+            "type" : "string",
+            "minLength" : 1
+          }
+        },
+        "required" : [ "purchaseAmount", "purchasePrice", "usageCost" ]
+      },
+      "ApiEnvelopePreparationMaterialView" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "$ref" : "#/components/schemas/PreparationMaterialView"
+          }
+        }
+      },
+      "PreparationMaterialView" : {
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "integer",
+            "format" : "int64"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          },
+          "category" : {
+            "type" : "string"
+          },
+          "purchaseUnit" : {
+            "type" : "string"
+          },
+          "purchaseAmount" : {
+            "type" : "number"
+          },
+          "purchasePrice" : {
+            "type" : "number"
+          },
+          "usageCost" : {
+            "type" : "number"
+          },
+          "usageUnit" : {
+            "type" : "string"
+          }
+        }
+      },
       "MenuDrinkRequest" : {
         "type" : "object",
         "properties" : {
@@ -1072,6 +1484,42 @@
           "password" : {
             "type" : "string",
             "minLength" : 1
+          }
+        }
+      },
+      "ApiEnvelopeListSupplyPurchaseView" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SupplyPurchaseView"
+            }
+          }
+        }
+      },
+      "ApiEnvelopeListPreparationMaterialView" : {
+        "type" : "object",
+        "properties" : {
+          "message" : {
+            "type" : "string"
+          },
+          "status" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "data" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/PreparationMaterialView"
+            }
           }
         }
       },

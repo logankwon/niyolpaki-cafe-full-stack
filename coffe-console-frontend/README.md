@@ -49,6 +49,8 @@ Desde esta carpeta:
 ```bash
 npm install
 npm start
+
+ng serve
 ```
 
 El portal queda en `http://localhost:4200`. `npm start` ejecuta `ng serve` con `proxy.conf.json`, así que el navegador llama a `/coffeecore` y el proxy lo manda al puerto 5050. La sesión vive en cookies `HttpOnly`; el JavaScript no guarda el token.

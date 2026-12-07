@@ -3,11 +3,44 @@ import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Schemas } from '../models/api.models';
-import { FinanceReport, FixedExpense, InventoryItem, MenuDrink, Recipe, SalesOrder } from '../models/ops.models';
+import {
+  FinanceReport,
+  FixedExpense,
+  InventoryItem,
+  MenuDrink,
+  PreparationMaterial,
+  Recipe,
+  SalesOrder,
+  SupplyPurchase,
+} from '../models/ops.models';
 
 @Injectable({ providedIn: 'root' })
 export class OperationsEngineService {
   constructor(private http: HttpClient) {}
+
+  purchases(): Observable<SupplyPurchase[]> {
+    return this.envelope<SupplyPurchase[]>('/supplies/purchases');
+  }
+
+  savePurchase(body: unknown, id?: number): Observable<SupplyPurchase> {
+    return this.save<SupplyPurchase>('/supplies/purchases', body, id);
+  }
+
+  deletePurchase(id: number): Observable<void> {
+    return this.remove(`/supplies/purchases/${id}`);
+  }
+
+  materials(): Observable<PreparationMaterial[]> {
+    return this.envelope<PreparationMaterial[]>('/supplies/materials');
+  }
+
+  saveMaterial(body: unknown, id?: number): Observable<PreparationMaterial> {
+    return this.save<PreparationMaterial>('/supplies/materials', body, id);
+  }
+
+  deleteMaterial(id: number): Observable<void> {
+    return this.remove(`/supplies/materials/${id}`);
+  }
 
   inventory(): Observable<InventoryItem[]> {
     return this.list<Schemas['ApiEnvelopeListInventoryItemView'], InventoryItem>('/inventory');
@@ -79,5 +112,23 @@ export class OperationsEngineService {
 
   private list<E extends { data?: unknown }, T>(path: string): Observable<T[]> {
     return this.http.get<E>(`${environment.baseUrl}${path}`).pipe(map((response) => (response.data ?? []) as T[]));
+  }
+
+  private envelope<T>(path: string): Observable<T> {
+    return this.http
+      .get<{ data?: T }>(`${environment.baseUrl}${path}`)
+      .pipe(map((response) => (response.data ?? []) as T));
+  }
+
+  private save<T>(path: string, body: unknown, id?: number): Observable<T> {
+    const url = `${environment.baseUrl}${path}`;
+    const request = id
+      ? this.http.put<{ data: T }>(`${url}/${id}`, body)
+      : this.http.post<{ data: T }>(url, body);
+    return request.pipe(map((response) => response.data));
+  }
+
+  private remove(path: string): Observable<void> {
+    return this.http.delete(`${environment.baseUrl}${path}`).pipe(map(() => undefined));
   }
 }

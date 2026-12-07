@@ -1,4 +1,5 @@
 @use './variables' as *;
+@use './scenes';
 
 html,
 body {
@@ -32,7 +33,7 @@ a {
 .cardWithShadow {
   border: 1px solid $border !important;
   border-radius: $border-radius !important;
-  box-shadow: 0 8px 24px rgba(21, 85, 161, 0.08) !important;
+  box-shadow: 0 8px 24px rgba(61, 82, 54, 0.08) !important;
   background: $surface !important;
 }
 
@@ -59,7 +60,7 @@ a {
 }
 
 .price {
-  color: $primary-dark;
+  color: $clay;
   font-weight: 600;
 }
 
@@ -206,7 +207,7 @@ table.mat-mdc-table {
   border-left: 3px solid transparent;
 
   &.active {
-    background: #eef5fc;
+    background: $sage-wash;
     color: $primary;
     border-left-color: $primary;
     font-weight: 600;
@@ -217,14 +218,15 @@ table.mat-mdc-table {
   position: sticky;
   top: 0;
   z-index: 20;
-  height: 72px;
+  min-height: 72px;
+  height: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 28px;
-  background: $surface;
-  border-bottom: 1px solid $border;
+  padding: 12px 28px;
+  background: $background;
+  border-bottom: 3px solid $wood;
 }
 
 .public-nav {
@@ -239,15 +241,18 @@ table.mat-mdc-table {
     font-weight: 500;
 
     &.active {
-      color: $primary;
+      color: $primary-dark;
+      background: $sage-wash;
+      border-radius: 999px;
+      padding: 6px 12px;
     }
   }
 }
 
 .hero {
-  background: linear-gradient(120deg, $primary-dark, $primary 58%, $primary-light);
-  color: white;
-  border-radius: $border-radius;
+  background: linear-gradient(120deg, $primary-dark, $primary 62%, $primary-light);
+  color: #f6f1e7;
+  border-radius: 28px;
   padding: 42px;
   margin-bottom: 24px;
 
@@ -270,12 +275,29 @@ table.mat-mdc-table {
 }
 
 .login-brand {
-  background: linear-gradient(160deg, $primary-dark, $primary 60%, $primary-light);
-  color: white;
-  padding: 64px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(480px 320px at 12% 8%, rgba(242, 193, 78, 0.28), transparent 70%),
+    linear-gradient(160deg, $primary-dark, $primary 60%, $primary-light);
+  color: #f6f1e7;
+  padding: 64px 64px 64px 92px;
   display: flex;
   flex-direction: column;
   justify-content: center;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 28px;
+    background: repeating-linear-gradient(
+      90deg,
+      $wood-dark 0 2px,
+      $wood 2px 7px,
+      #a67c52 7px 9px
+    );
+  }
 
   h1 {
     font-size: 42px;
@@ -310,6 +332,11 @@ table.mat-mdc-table {
 
   .login-brand {
     display: none;
+  }
+
+  .public-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .app-sidebar {

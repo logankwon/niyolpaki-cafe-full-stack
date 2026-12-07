@@ -6,8 +6,8 @@ html {
   @include mat.theme((
     color: (
       theme-type: light,
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
+      primary: mat.$green-palette,
+      tertiary: mat.$orange-palette,
     ),
     typography: (
       plain-family: 'Poppins, sans-serif',
@@ -21,16 +21,18 @@ html {
 }
 
 :root {
-  --mat-sys-primary: #1555a1;
+  --mat-sys-primary: #6e8b62;
   --mat-sys-on-primary: #ffffff;
-  --mat-sys-primary-container: #d6e6fb;
-  --mat-sys-on-primary-container: #0f4a8a;
-  --mat-sys-secondary: #6d9bcc;
-  --mat-sys-on-secondary: #17324d;
-  --mat-sys-surface: #ffffff;
-  --mat-sys-background: #f7fafd;
-  --mat-sys-on-surface: #17324d;
-  --mat-sys-on-background: #17324d;
-  --mat-sys-outline: #d8e5f2;
-  --mat-sys-outline-variant: #d8e5f2;
+  --mat-sys-primary-container: #e7efe0;
+  --mat-sys-on-primary-container: #3f5236;
+  --mat-sys-secondary: #c4a06a;
+  --mat-sys-on-secondary: #2e3428;
+  --mat-sys-secondary-container: #f3e6d0;
+  --mat-sys-on-secondary-container: #8d623f;
+  --mat-sys-surface: #fffdf8;
+  --mat-sys-background: #f4f0e6;
+  --mat-sys-on-surface: #2e3428;
+  --mat-sys-on-background: #2e3428;
+  --mat-sys-outline: #e2d6c4;
+  --mat-sys-outline-variant: #e2d6c4;
 }

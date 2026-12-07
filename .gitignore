@@ -10,4 +10,7 @@ data/
 .env
 .env.*
 !env.example
+DOCS/
 IMAGES/
+scripts/
+.neon

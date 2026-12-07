@@ -3,7 +3,7 @@ import { CanActivateFn, CanMatchFn, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { SessionService } from './services/session.service';
 
-const STAFF_PREFIXES = new Set(['starter', 'inventario', 'carta', 'recetas', 'pedidos', 'finanzas']);
+const STAFF_PREFIXES = new Set(['starter', 'inventario', 'insumos', 'carta', 'recetas', 'pedidos', 'finanzas']);
 
 export const staffMatch: CanMatchFn = (_route, segments) =>
   segments.length > 0 && STAFF_PREFIXES.has(segments[0].path);

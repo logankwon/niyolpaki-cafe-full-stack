@@ -37,6 +37,16 @@ export const routes: Routes = [
         },
       },
       {
+        path: 'insumos',
+        canActivate: [moduleGuard],
+        loadComponent: () => import('./pages/supplies/supplies.component').then((m) => m.SuppliesComponent),
+        data: {
+          title: 'Insumos',
+          module: 'INSUMOS',
+          urls: [{ title: 'Portal', url: '/starter' }, { title: 'Insumos' }],
+        },
+      },
+      {
         path: 'carta',
         canActivate: [moduleGuard],
         loadComponent: () => import('./pages/menu/menu.component').then((m) => m.MenuComponent),

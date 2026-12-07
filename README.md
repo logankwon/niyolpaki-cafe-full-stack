@@ -41,7 +41,7 @@ mvn spring-boot:run
 
 La API queda en `http://localhost:5050`. Swagger: `http://localhost:5050/swagger-ui/index.html`. Salud: `http://localhost:5050/actuator/health`.
 
-El perfil `local` (el de por defecto) usa H2 en `coffe-cruds-backend/data` y carga un turno de demostración la primera vez. Usuarios:
+El arranque local usa Neon: el perfil por defecto es `postgres` y toma la conexión de `.env.local` en la raíz. El perfil `local` queda para H2 en `coffe-cruds-backend/data` y, la primera vez, carga un turno de demostración. Esos usuarios solo existen en H2:
 
 | Usuario | Contraseña | Rol |
 | --- | --- | --- |
@@ -79,6 +79,41 @@ Al generar una orden de bebida se descuenta el insumo de la receta. Si no alcanz
 
 ## Producción
 
-No uses el perfil `local`. Arranca con `SPRING_PROFILES_ACTIVE=sqlserver` y define `JWT_SECRET_KEY` (mínimo 32 bytes), `CORS_ORIGINS` con el dominio del portal, `COOKIE_SECURE=true` y `RDS_SERVER`, `RDS_PORT`, `RDS_DATABASE`, `RDS_USER`, `RDS_PASSWORD`. Si falta el secreto, la aplicación no arranca. Hibernate no altera el esquema (`ddl-auto=none`). El script de Flyway es de H2; en SQL Server el esquema se crea aparte y Flyway queda apagado. Hay una sola base porque el dominio es uno solo. El portal en producción debe publicar `/coffeecore` en el mismo origen que la API para que la cookie viaje.
+La base es Neon (PostgreSQL). En local, `mvn spring-boot:run` ya usa el perfil `postgres` y lee `.env.local`. En un servidor define `SPRING_PROFILES_ACTIVE=postgres` y las variables en el entorno.
+
+Variables, sin pegar la contraseña en el repositorio:
+
+| Variable | Uso |
+| --- | --- |
+| `NEON_DATABASE_URL` | JDBC del pooler, para la aplicación |
+| `NEON_FLYWAY_URL` | JDBC directa, el mismo host sin `-pooler`, solo para migraciones |
+| `NEON_DATABASE_USER` | Usuario de la base |
+| `NEON_DATABASE_PASSWORD` | Contraseña de la base |
+| `JWT_SECRET_KEY` | Mínimo 32 bytes. Si falta, la aplicación no arranca |
+| `CORS_ORIGINS` | Dominio del portal |
+| `COOKIE_SECURE` | `true` en producción |
+
+Ejemplo de forma, con datos de relleno:
+
+```text
+NEON_DATABASE_URL=jdbc:postgresql://HOST-pooler.REGION.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+NEON_FLYWAY_URL=jdbc:postgresql://HOST.REGION.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+NEON_DATABASE_USER=USUARIO
+NEON_DATABASE_PASSWORD=CONTRASEÑA
+```
+
+En PowerShell, desde la raíz, carga un `.env.local` (git lo ignora) y levanta la API:
+
+```powershell
+Get-Content .env.local | ForEach-Object {
+  if ($_ -match '^\s*([^#=]+)=(.*)$') { Set-Item -Path "env:$($matches[1])" -Value $matches[2] }
+}
+$env:SPRING_PROFILES_ACTIVE = "postgres"
+$env:JWT_SECRET_KEY = "un-secreto-de-al-menos-32-bytes"
+cd coffe-cruds-backend
+mvn spring-boot:run
+```
+
+Hibernate no altera el esquema (`ddl-auto=none`). Flyway aplica `V1__schema.sql` por la conexión directa. Hay una sola base porque el dominio es uno solo. El portal en producción debe publicar `/coffeecore` en el mismo origen que la API para que la cookie viaje.
 
 El IVA por defecto es 16% (`app.finance.tax-rate`). Las imágenes no se guardan en disco de la API; este corte no sube binarios.

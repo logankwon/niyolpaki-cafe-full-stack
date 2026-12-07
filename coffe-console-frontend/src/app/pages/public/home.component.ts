@@ -10,6 +10,7 @@ import { apiErrorMessage } from '../../utils/api-error';
   selector: 'app-home',
   imports: [RouterLink, MatCardModule],
   template: `
+    <div class="scene scene-cafe">
     <section class="hero">
       <p>Café mexicano de barra y de casa</p>
       <h1>Niyolpaki Café</h1>
@@ -36,6 +37,7 @@ import { apiErrorMessage } from '../../utils/api-error';
           </mat-card>
         </a>
       }
+    </div>
     </div>
   `,
 })

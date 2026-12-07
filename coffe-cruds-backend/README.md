@@ -26,8 +26,8 @@ coffe-cruds-backend/
     │   └── resources/
     │       ├── application.properties
     │       ├── application-local.properties      Perfil local (H2)
-    │       ├── application-sqlserver.properties  Perfil SQL Server
-    │       └── db/migration/V1__schema.sql       Esquema Flyway (H2)
+    │       ├── application-postgres.properties   Producción en Neon
+    │       └── db/migration/V1__schema.sql       Esquema Flyway
     └── test/java/com/niyolpaki/cafe/
 ```
 
@@ -36,7 +36,7 @@ coffe-cruds-backend/
 - JDK 17 o superior (recomendado JDK 21). Si Maven no arranca, define `JAVA_HOME` con la carpeta del JDK.
 - Maven 3.9 o superior.
 
-El perfil `local` (el de por defecto) usa H2 en archivo. No hace falta instalar una base de datos para desarrollo.
+Al arrancar en esta máquina el perfil por defecto es `postgres` y la API usa Neon. Lee `.env.local` en la raíz del repositorio. Para volver a H2: `SPRING_PROFILES_ACTIVE=local`.
 
 ## Compilar y Ejecutar Proyecto
 
@@ -60,9 +60,7 @@ La API queda en `http://localhost:5050`.
 | Swagger | http://localhost:5050/swagger-ui/index.html |
 | Salud | http://localhost:5050/actuator/health |
 
-Flyway crea el esquema (`ddl-auto=none`) y el perfil `local` carga un turno de demostración la primera vez. Los archivos de H2 quedan en `data/`. Si esa carpeta viene de una arrancada anterior con Hibernate, bórrala antes de volver a levantar la API.
-
-Usuarios de demostración:
+Flyway crea el esquema en Neon (`ddl-auto=none`). El perfil `local` sigue disponible para H2 en `data/` y, la primera vez, carga un turno de demostración. Esos usuarios solo existen en H2:
 
 | Usuario | Contraseña | Rol |
 | --- | --- | --- |
@@ -76,3 +74,36 @@ Pruebas:
 ```bash
 mvn test
 ```
+
+## Producción
+
+La base es Neon (PostgreSQL), también al arrancar en local. No se usa Supabase ni MongoDB: la API conserva las transacciones de inventario, ventas y finanzas.
+
+En un servidor no hay `.env.local`. Define el perfil y las variables en el entorno:
+
+```bash
+SPRING_PROFILES_ACTIVE=postgres
+```
+
+Define estas variables. No las guardes en git:
+
+| Variable | Uso |
+| --- | --- |
+| `NEON_DATABASE_URL` | JDBC del pooler (`sslmode=require` y `channelBinding=require`) |
+| `NEON_FLYWAY_URL` | JDBC directa: el mismo host sin `-pooler` |
+| `NEON_DATABASE_USER` | Usuario de la base |
+| `NEON_DATABASE_PASSWORD` | Contraseña de la base |
+| `JWT_SECRET_KEY` | Mínimo 32 bytes |
+| `CORS_ORIGINS` | Dominio del portal |
+| `COOKIE_SECURE` | `true` en producción |
+
+Ejemplo de forma, con datos de relleno:
+
+```text
+NEON_DATABASE_URL=jdbc:postgresql://HOST-pooler.REGION.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+NEON_FLYWAY_URL=jdbc:postgresql://HOST.REGION.aws.neon.tech/neondb?sslmode=require&channelBinding=require
+NEON_DATABASE_USER=USUARIO
+NEON_DATABASE_PASSWORD=CONTRASEÑA
+```
+
+Flyway aplica `V1__schema.sql` por la conexión directa. Hibernate no altera el esquema (`ddl-auto=none`). El sembrado de demostración solo corre con el perfil `local`.

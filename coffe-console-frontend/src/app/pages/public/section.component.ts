@@ -18,6 +18,7 @@ interface CardItem {
   selector: 'app-section',
   imports: [MatCardModule, CurrencyPipe],
   template: `
+    <div [class]="'scene ' + sceneClass">
     <div class="page-heading">
       <div>
         <h1>{{ title }}</h1>
@@ -48,6 +49,7 @@ interface CardItem {
         </div>
       </section>
     }
+    </div>
   `,
 })
 export class SectionComponent {
@@ -56,12 +58,19 @@ export class SectionComponent {
   title = '';
   lead = '';
   error = '';
+  sceneClass = 'scene-cafe';
   groups: { label: string; cards: CardItem[] }[] = [];
 
   constructor() {
     const data = this.route.snapshot.data;
     this.title = data['title'] as string;
     this.lead = data['lead'] as string;
+    const source = data['source'] as string;
+    if (source === 'foods') {
+      this.sceneClass = 'scene-vitrina';
+    } else if (source === 'products') {
+      this.sceneClass = 'scene-shelves';
+    }
     this.load(data['source'] as string).subscribe({
       next: (cards) => {
         const grouped = new Map<string, CardItem[]>();
